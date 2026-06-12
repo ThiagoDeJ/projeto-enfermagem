@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pequenos Guerreiros</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pastelPurple: '#B9A6FF',
+            pastelOrange: '#FFC4A6',
+            pastelYellow: '#FFF6D1',
+            pastelCyan: '#9CE1E6',
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    
+    .navbar {
+      transition: all 0.3s ease;
+    }
+    
+    /* Efeito de Fade Suave no Dropdown */
+    .dropdown-menu {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: all 0.2s ease;
+    }
+    
+    .dropdown-container:hover .dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    
+    section {
+      scroll-margin-top: 80px;
+    }
+    
+    .flag {
+      font-size: 4rem;
+      filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.3));
+    }
+
+    /* Efeito de Fade Suave no Background Geral */
+    .fade-bg {
+      background-color: #ffffff;
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(122, 87, 248, 0.501) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(227, 128, 79, 0.503) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(156, 225, 230, 0.333) 0px, transparent 50%),
+        radial-gradient(at 0% 100%, rgba(255, 246, 209, 0.43) 0px, transparent 50%);
+    }
+  </style>
+</head>
+<body class="fade-bg text-black min-h-screen">
+  
+  
+  <!-- Navbar -->
+  <nav class="navbar bg-white/95 backdrop-blur-md fixed top-0 left-0 right-0 z-50 border-b border-zinc-200">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between md:justify-center gap-4 md:gap-16">
+      <div class="flex items-center gap-3">
+        <!-- ICONE -->
+        <img src="logo_preto.png" alt="Logo - Pequenos Guerreiros" class="w-11 h-11 object-contain">
+        <h1 class="text-2xl font-bold tracking-tight text-zinc-900">Pequenos Guerreiros</h1>
+      </div>
+      
+      <!-- Menu Desktop -->
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#home" class="text-sm font-medium text-zinc-700 hover:text-pastelPurple transition">INÍCIO</a>
+        
+       
+
+        <div class="dropdown-container relative py-2">
+          <button class="text-sm font-medium text-zinc-700 hover:text-pastelPurple flex items-center gap-1 transition">
+            FÍGADO <i class="fa-solid fa-chevron-down text-xs"></i>
+          </button>
+          <div class="dropdown-menu absolute top-full left-0 mt-1 w-48 bg-zinc-50 rounded-xl shadow-xl border border-zinc-200 overflow-hidden">
+            <a href="#hepatoblastoma" class="block px-4 py-3 text-sm text-zinc-700 hover:bg-zinc-100 hover:text-pastelPurple transition flex items-center gap-2">
+               Hepatoblastoma
+            </a>
+           
+          </div>
+        </div>
+
+        <div class="dropdown-container relative py-2">
+          <button class="text-sm font-medium text-zinc-700 hover:text-pastelPurple flex items-center gap-1 transition">
+            MÚSCULO <i class="fa-solid fa-chevron-down text-xs"></i>
+          </button>
+          <div class="dropdown-menu absolute top-full left-0 mt-1 w-48 bg-zinc-50 rounded-xl shadow-xl border border-zinc-200 overflow-hidden">
+            <a href="#rabdomiossarcoma" class="block px-4 py-3 text-sm text-zinc-700 hover:bg-zinc-100 hover:text-pastelPurple transition flex items-center gap-2">
+               Rabdomiossarcoma
+            </a>
+           
+          </div>
+        </div>
+
+        <div class="dropdown-container relative py-2">
+          <button class="text-sm font-medium text-zinc-700 hover:text-pastelPurple flex items-center gap-1 transition">
+            OLHOS <i class="fa-solid fa-chevron-down text-xs"></i>
+          </button>
+          <div class="dropdown-menu absolute top-full left-0 mt-1 w-48 bg-zinc-50 rounded-xl shadow-xl border border-zinc-200 overflow-hidden">
+            <a href="#retinoblastoma" class="block px-4 py-3 text-sm text-zinc-700 hover:bg-zinc-100 hover:text-pastelPurple transition flex items-center gap-2">
+               Retinoblastoma
+            </a>
+           
+          </div>
+        </div>
+
+        <div class="dropdown-container relative py-2">
+          <button class="text-sm font-medium text-zinc-700 hover:text-pastelPurple flex items-center gap-1 transition">
+            OSSOS<i class="fa-solid fa-chevron-down text-xs"></i>
+          </button>
+          <div class="dropdown-menu absolute top-full left-0 mt-1 w-48 bg-zinc-50 rounded-xl shadow-xl border border-zinc-200 overflow-hidden">
+            <a href="#osteossarcoma" class="block px-4 py-3 text-sm text-zinc-700 hover:bg-zinc-100 hover:text-pastelPurple transition flex items-center gap-2">
+               Osteossarcoma
+            </a>
+
+             <a href="#sarcomadeewing" class="block px-4 py-3 text-sm text-zinc-700 hover:bg-zinc-100 hover:text-pastelPurple transition flex items-center gap-2">
+              Sarcoma de Ewing
+            </a>
+           
+          </div>
+        </div>
+
+        <div class="dropdown-container relative py-2">
+          <button class="text-sm font-medium text-zinc-700 hover:text-pastelPurple flex items-center gap-1 transition">
+            RINS <i class="fa-solid fa-chevron-down text-xs"></i>
+          </button>
+          <div class="dropdown-menu absolute top-full left-0 mt-1 w-48 bg-zinc-50 rounded-xl shadow-xl border border-zinc-200 overflow-hidden">
+            <a href="#tumordewilms" class="block px-4 py-3 text-sm text-zinc-700 hover:bg-zinc-100 hover:text-pastelPurple transition flex items-center gap-2">
+               Tumor de Wilms
+            </a>
+           
+          </div>
+        </div>
+
+        <div class="dropdown-container relative py-2">
+          <button class="text-sm font-medium text-zinc-700 hover:text-pastelPurple flex items-center gap-1 transition">
+            SANGUE<i class="fa-solid fa-chevron-down text-xs"></i>
+          </button>
+          <div class="dropdown-menu absolute top-full left-0 mt-1 w-48 bg-zinc-50 rounded-xl shadow-xl border border-zinc-200 overflow-hidden">
+            <a href="#leucemialinfoblasticaaguda" class="block px-4 py-3 text-sm text-zinc-700 hover:bg-zinc-100 hover:text-pastelPurple transition flex items-center gap-2">
+              Leucemia Linfoblástica Aguda
+            </a>
+
+             <a href="#leucemiamieloideaguda" class="block px-4 py-3 text-sm text-zinc-700 hover:bg-zinc-100 hover:text-pastelPurple transition flex items-center gap-2">
+              Leucemia Mieloide Aguda
+            </a>
+           
+          </div>
+        </div>
+
+        <div class="dropdown-container relative py-2">
+          <button class="text-sm font-medium text-zinc-700 hover:text-pastelPurple flex items-center gap-1 transition">
+            SUPRARENAL<i class="fa-solid fa-chevron-down text-xs"></i>
+          </button>
+          <div class="dropdown-menu absolute top-full left-0 mt-1 w-48 bg-zinc-50 rounded-xl shadow-xl border border-zinc-200 overflow-hidden">
+            <a href="#carcinomaadrenocortal" class="block px-4 py-3 text-sm text-zinc-700 hover:bg-zinc-100 hover:text-pastelPurple transition flex items-center gap-2">
+             Carcinoma Adrenocortical
+            </a>
+
+          </div>
+        </div>
+
+        <div class="dropdown-container relative py-2">
+          <button class="text-sm font-medium text-zinc-700 hover:text-pastelPurple flex items-center gap-1 transition">
+            SISTEMA LINFÁTICO<i class="fa-solid fa-chevron-down text-xs"></i>
+          </button>
+          <div class="dropdown-menu absolute top-full left-0 mt-1 w-48 bg-zinc-50 rounded-xl shadow-xl border border-zinc-200 overflow-hidden">
+            <a href="#linfomadehodgkin" class="block px-4 py-3 text-sm text-zinc-700 hover:bg-zinc-100 hover:text-pastelPurple transition flex items-center gap-2">
+              Linfoma de Hodgkin
+            </a>
+
+             <a href="#linfomanaohodgkin" class="block px-4 py-3 text-sm text-zinc-700 hover:bg-zinc-100 hover:text-pastelPurple transition flex items-center gap-2">
+              Linfoma não-Hodgkin
+            </a>
+           
+          </div>
+        </div>
+
+        <div class="dropdown-container relative py-2">
+          <button class="text-sm font-medium text-zinc-700 hover:text-pastelPurple flex items-center gap-1 transition">
+            SISTEMA REPRODUTOR <i class="fa-solid fa-chevron-down text-xs"></i>
+          </button>
+          <div class="dropdown-menu absolute top-full left-0 mt-1 w-48 bg-zinc-50 rounded-xl shadow-xl border border-zinc-200 overflow-hidden">
+            <a href="#celulagerminativa" class="block px-4 py-3 text-sm text-zinc-700 hover:bg-zinc-100 hover:text-pastelPurple transition flex items-center gap-2">
+               Célula Germinativa
+            </a>
+            
+          </div>
+        </div>
+
+
+        <div class="dropdown-container relative py-2">
+          <button class="text-sm font-medium text-zinc-700 hover:text-pastelPurple flex items-center gap-1 transition">
+            SISTEMA NERVOSO<i class="fa-solid fa-chevron-down text-xs"></i>
+          </button>
+          <div class="dropdown-menu absolute top-full left-0 mt-1 w-48 bg-zinc-50 rounded-xl shadow-xl border border-zinc-200 overflow-hidden">
+            <a href="#tumorescerebrais" class="block px-4 py-3 text-sm text-zinc-700 hover:bg-zinc-100 hover:text-pastelPurple transition flex items-center gap-2">
+              Tumores Cerebrais
+            </a>
+
+             <a href="#meduloblastoma" class="block px-4 py-3 text-sm text-zinc-700 hover:bg-zinc-100 hover:text-pastelPurple transition flex items-center gap-2">
+              Meduloblastoma
+            </a>
+
+            <a href="#astrocitoma" class="block px-4 py-3 text-sm text-zinc-700 hover:bg-zinc-100 hover:text-pastelPurple transition flex items-center gap-2">
+              Astrocitoma
+            </a>
+
+             <a href="#ependimoma" class="block px-4 py-3 text-sm text-zinc-700 hover:bg-zinc-100 hover:text-pastelPurple transition flex items-center gap-2">
+              Ependimoma
+            </a>
+           
+           
+          </div>
+        </div>
+
+        <div class="dropdown-container relative py-2">
+          <button class="text-sm font-medium text-zinc-700 hover:text-pastelPurple flex items-center gap-1 transition">
+            SISTEMA NERVOSO PERIFÉRICO<i class="fa-solid fa-chevron-down text-xs"></i>
+          </button>
+          <div class="dropdown-menu absolute top-full left-0 mt-1 w-48 bg-zinc-50 rounded-xl shadow-xl border border-zinc-200 overflow-hidden">
+            <a href="#neuroblastoma" class="block px-4 py-3 text-sm text-zinc-700 hover:bg-zinc-100 hover:text-pastelPurple transition flex items-center gap-2">
+              Neuroblastoma
+            </a>
+
+          </div>
+        </div>
+
+        
+      </div>
+     
+      <!-- Botão Menu Mobile -->
+      <button type="button" id="mobileMenuButton" onclick="toggleMobileMenu()" class="md:hidden text-2xl text-zinc-900" aria-label="Abrir menu" aria-controls="mobileMenu" aria-expanded="false">
+        <i id="mobileMenuIcon" class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+    
+    <!-- Mobile Menu Cascata -->
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-zinc-200 py-4 max-h-[85vh] overflow-y-auto">
+      <div class="flex flex-col px-6 gap-2 text-zinc-900">
+        <a href="#home" onclick="toggleMobileMenu()" class="py-2 border-b border-zinc-200 text-zinc-600">INÍCIO</a>
+        
+        
+       
+
+        <!-- Cascata Mobile -Fígado -->
+        <div class="py-2 border-b border-zinc-200">
+          <div class="text-sm font-semibold text-pastelPurple mb-2 tracking-wider">FÍGADO</div>
+          <div class="pl-4 flex flex-col gap-3">
+            <a href="#hepatoblastoma" onclick="toggleMobileMenu()" class="text-zinc-700 flex items-center gap-2 py-1">Hepatoblastoma</a>
+          
+          </div>
+        </div>
+
+        <div class="py-2 border-b border-zinc-200">
+        <div class="text-sm font-semibold text-pastelPurple mb-2 tracking-wider">MÚSCULO</div>
+        <div class="pl-4 flex flex-col gap-3">
+          <a href="#rabdomiossarcoma" onclick="toggleMobileMenu()" class="text-zinc-700 flex items-center gap-2 py-1">Rabdomiossarcoma</a>
+          
+          </div>
+        </div>
+
+        <div class="py-2 border-b border-zinc-200">
+        <div class="text-sm font-semibold text-pastelPurple mb-2 tracking-wider">OLHOS</div>
+        <div class="pl-4 flex flex-col gap-3">
+          <a href="#retinoblastoma" onclick="toggleMobileMenu()" class="text-zinc-700 flex items-center gap-2 py-1">Retinoblastoma</a>
+          
+          </div>
+        </div>
+
+        <div class="py-2 border-b border-zinc-200">
+        <div class="text-sm font-semibold text-pastelPurple mb-2 tracking-wider">OSSOS</div>
+        <div class="pl-4 flex flex-col gap-3">
+          <a href="#osteossarcoma" onclick="toggleMobileMenu()" class="text-zinc-700 flex items-center gap-2 py-1">Osteossarcoma</a>
+          <a href="#sarcomadeewing" onclick="toggleMobileMenu()" class="text-zinc-700 flex items-center gap-2 py-1">Sarcoma de Ewing</a>
+          
+          </div>
+        </div>
+
+        <div class="py-2 border-b border-zinc-200">
+        <div class="text-sm font-semibold text-pastelPurple mb-2 tracking-wider">RINS</div>
+        <div class="pl-4 flex flex-col gap-3">
+          <a href="#tumordewilms" onclick="toggleMobileMenu()" class="text-zinc-700 flex items-center gap-2 py-1">Tumor de Wilms</a>
+          
+          </div>
+        </div>
+
+        <div class="py-2 border-b border-zinc-200">
+        <div class="text-sm font-semibold text-pastelPurple mb-2 tracking-wider">SANGUE</div>
+        <div class="pl-4 flex flex-col gap-3">
+          <a href="#leucemialinfoblasticaaguda" onclick="toggleMobileMenu()" class="text-zinc-700 flex items-center gap-2 py-1">Leucemia Linfoblástica Aguda</a>
+          <a href="#leucemiamieloideaguda" onclick="toggleMobileMenu()" class="text-zinc-700 flex items-center gap-2 py-1">Leucemia Mieloide Aguda</a>
+          
+          </div>
+        </div>
+
+
+          <div class="py-2 border-b border-zinc-200">
+        <div class="text-sm font-semibold text-pastelPurple mb-2 tracking-wider">SUPRARENAL</div>
+        <div class="pl-4 flex flex-col gap-3">
+          <a href="#carcinomaadrenocortal" onclick="toggleMobileMenu()" class="text-zinc-700 flex items-center gap-2 py-1">Carcinoma Adrenocortical</a>
+          
+          </div>
+        </div>
+
+        <div class="py-2 border-b border-zinc-200">
+        <div class="text-sm font-semibold text-pastelPurple mb-2 tracking-wider">SISTEMA LINFÁTICO</div>
+        <div class="pl-4 flex flex-col gap-3">
+          <a href="#linfomadehodgkin" onclick="toggleMobileMenu()" class="text-zinc-700 flex items-center gap-2 py-1">Linfoma de Hodgkin</a>
+          <a href="#linfomanaohodgkin" onclick="toggleMobileMenu()" class="text-zinc-700 flex items-center gap-2 py-1">Linfoma não-Hodgkin</a>
+          
+          </div>
+        </div>
+
+          <div class="py-2 border-b border-zinc-200">
+          <div class="text-sm font-semibold text-pastelPurple mb-2 tracking-wider">SISTEMA REPRODUTOR</div>
+          <div class="pl-4 flex flex-col gap-3">
+            <a href="#celulagerminativa" onclick="toggleMobileMenu()" class="text-zinc-700 flex items-center gap-2 py-1">Célula Germinativa</a>
+            
+          </div>
+        </div>
+
+
+        <div class="py-2 border-b border-zinc-200">
+        <div class="text-sm font-semibold text-pastelPurple mb-2 tracking-wider">SISTEMA NERVOSO</div>
+        <div class="pl-4 flex flex-col gap-3">
+          <a href="#tumorescerebrais" onclick="toggleMobileMenu()" class="text-zinc-700 flex items-center gap-2 py-1">Tumores Cerebrais</a>
+          <a href="#meduloblastoma" onclick="toggleMobileMenu()" class="text-zinc-700 flex items-center gap-2 py-1">Meduloblastoma</a>
+          <a href="#astrocitoma" onclick="toggleMobileMenu()" class="text-zinc-700 flex items-center gap-2 py-1">Astrocitoma</a>
+          <a href="#ependimoma" onclick="toggleMobileMenu()" class="text-zinc-700 flex items-center gap-2 py-1">Ependimoma</a>
+          
+          </div>
+        </div>
+
+        <div class="py-2 border-b border-zinc-200">
+        <div class="text-sm font-semibold text-pastelPurple mb-2 tracking-wider">SISTEMA NERVOSO PERIFÉRICO</div>
+        <div class="pl-4 flex flex-col gap-3">
+          <a href="#neuroblastoma" onclick="toggleMobileMenu()" class="text-zinc-700 flex items-center gap-2 py-1">Neuroblastoma</a>
+          
+          </div>
+        </div>
+
+        
+
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section id="home" class="min-h-screen flex items-center justify-center pt-20 bg-gradient-to-b from-transparent to-white/50">
+    <div class="max-w-4xl mx-auto text-center px-6">
+      <h1 class="text-6xl md:text-7xl font-bold mb-6 leading-tight">
+        Guia Informativo sobre <span class="text-pastelPurple">Cancêr Infantil</span>
+      </h1>
+      <p class="text-xl text-zinc-600 mb-10 max-w-2xl mx-auto">
+        A esperança cresce quando o conhecimento ilumina o caminho. Aprenda mais sobre o câncer infantil e a importância do apoio, do tratamento e da prevenção.
+      </p>
+      <div class="flex justify-center gap-4">
+        <a href="#hepatoblastoma" 
+           class="px-8 py-4 bg-pastelPurple hover:opacity-90 text-zinc-950 font-semibold rounded-xl flex items-center gap-2 transition shadow-md shadow-pastelPurple/20">
+          <i class="fa-solid fa-arrow-down"></i>
+          Saiba Mais
+        </a>
+      </div>
+    </div>
+  </section>
+
+  
+
+ <section id="hepatoblastoma" class="py-24 bg-white text-zinc-900">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="grid md:grid-cols-2 gap-12 items-start">
+        
+        <div>
+          <div class="mb-6">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/>
+              <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/>
+              <circle cx="20" cy="10" r="2"/>
+            </svg>
+          </div>
+          
+          <h2 class="text-5xl font-bold mt-6 mb-4">Fígado</h2>
+          <p class="text-cyan-400 text-xl font-medium mb-10">Hepatoblastoma</p>
+          
+          <div class="space-y-8">
+            
+            <div class="flex items-start gap-4">
+              <div class="w-8 h-8 bg-zinc-50 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">🔍</div>
+              <div>
+                <h4 class="font-semibold text-zinc-900 mb-1">O que é</h4>
+                <p class="text-zinc-600 leading-relaxed">
+                  Tumor maligno que se desenvolve no fígado. É o tipo de câncer hepático mais frequente na infância, sendo mais comum em crianças pequenas (geralmente até 3 anos).
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-8 h-8 bg-zinc-50 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">⚠</div>
+              <div>
+                <h4 class="font-semibold text-zinc-900 mb-1">Sinais e sintomas</h4>
+                <p class="text-zinc-600 leading-relaxed">
+                  Aumento do abdômen (barriga inchada), massa abdominal palpável, dor abdominal, perda de peso, falta de apetite, náuseas e vômitos. Em alguns casos, pele e olhos amarelados (icterícia).
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-8 h-8 bg-zinc-50 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">🧬</div>
+              <div>
+                <h4 class="font-semibold text-zinc-900 mb-1">Causas</h4>
+                <p class="text-zinc-600 leading-relaxed">
+                  Alterações genéticas. Pode estar associado a síndromes genéticas ou baixo peso ao nascer.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-8 h-8 bg-zinc-50 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">🩺</div>
+              <div>
+                <h4 class="font-semibold text-zinc-900 mb-1">Diagnóstico</h4>
+                <p class="text-zinc-600 leading-relaxed">
+                  Exame físico, ultrassonografia abdominal, tomografia ou ressonância, além de exames de sangue (marcadores tumorais, como alfafetoproteína - AFP).
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-8 h-8 bg-zinc-50 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">💊</div>
+              <div>
+                <h4 class="font-semibold text-zinc-900 mb-1">Tratamento</h4>
+                <p class="text-zinc-600 leading-relaxed">
+                  Quimioterapia, cirurgia (retirada do tumor) e, em casos graves, transplante de fígado.
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+        
+        <div class="bg-zinc-50 rounded-3xl p-8 border border-zinc-200">
+          <h3 class="text-2xl font-bold mb-6">🥗 Alimentação Durante o Tratamento</h3>
+          
+          <p class="text-zinc-700 leading-relaxed mb-8">
+            Uma alimentação adequada ajuda a manter a energia, fortalecer o organismo e reduzir os riscos de infecções durante o tratamento do hepatoblastoma.
+          </p>
+          
+          <div class="space-y-6">
+            
+            <div>
+              <h4 class="text-green-400 font-semibold mb-4">✅ Recomendado:</h4>
+              <ul class="space-y-3 text-zinc-700">
+                <li class="flex items-center gap-3"><span>🍗</span> Proteínas: frango, peixe, ovos bem cozidos</li>
+                <li class="flex items-center gap-3"><span>🍚</span> Energéticos: arroz, macarrão, batata</li>
+                <li class="flex items-center gap-3"><span>🥦</span> Legumes cozidos: cenoura, abóbora, chuchu</li>
+                <li class="flex items-center gap-3"><span>🍎</span> Frutas bem higienizadas: banana, maçã, mamão</li>
+                <li class="flex items-center gap-3"><span>🥛</span> Leite pasteurizado</li>
+                <li class="flex items-center gap-3"><span>💧</span> Bastante água</li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 class="text-red-400 font-semibold mb-4">🚫 Evitar:</h4>
+              <ul class="space-y-2 text-zinc-600 text-sm">
+                <li>Alimentos gordurosos em excesso (sobrecarregam o fígado)</li>
+                <li>Carnes cruas ou mal passadas</li>
+                <li>Alimentos crus mal higienizados</li>
+                <li>Embutidos</li>
+                <li>Leite não pasteurizado</li>
+                <li>Comida de procedência duvidosa</li>
+              </ul>
+            </div>
+
+            <div class="pt-6 border-t border-zinc-200">
+              <p class="text-zinc-600 text-sm leading-relaxed">
+                <strong class="text-zinc-700">⚠ Cuidados importantes:</strong> Evitar sobrecarga do fígado. Manter alimentação leve e equilibrada. Fracionar refeições (pequenas quantidades várias vezes ao dia). Atenção a vômitos e falta de apetite.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Musculo-->
+  <section id="rabdomiossarcoma" class="py-24 bg-white">
+  <div class="max-w-6xl mx-auto px-6">
+
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+
+      <!-- ESQUERDA -->
+      <div>
+
+        <div class="text-7xl"></div>
+
+        <h2 class="text-5xl font-bold mt-6 mb-4 text-zinc-900">
+          Câncer nos Músculos
+        </h2>
+
+        <p class="text-[#9ACDD1] text-xl font-medium">
+          Rabdomiossarcoma
+        </p>
+
+        <div class="mt-8 space-y-6">
+
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 bg-[#B39DDB]/20 rounded-lg flex items-center justify-center flex-shrink-0">
+              🔹
+            </div>
+
+            <div>
+              <h4 class="font-semibold text-[#B39DDB]">
+                O que é
+              </h4>
+
+              <p class="text-zinc-700">
+                Tumor maligno que se origina nos músculos ou tecidos moles.
+              </p>
+
+              <p class="text-zinc-600 mt-2">
+                Mais comum em crianças e adolescentes.
+              </p>
+
+              <p class="text-zinc-600">
+                Pode surgir na cabeça, pescoço, bexiga,
+                região genital, braços e pernas.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 bg-[#E8B693]/20 rounded-lg flex items-center justify-center flex-shrink-0">
+              ⚠
+            </div>
+
+            <div>
+              <h4 class="font-semibold text-[#E8B693]">
+                Sinais e Sintomas
+              </h4>
+
+              <p class="text-zinc-700">
+                Caroço que cresce rapidamente, dor local,
+                inchaço, dificuldade para se mover e
+                sangramento dependendo da localização.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 bg-[#9ACDD1]/20 rounded-lg flex items-center justify-center flex-shrink-0">
+              🧬
+            </div>
+
+            <div>
+              <h4 class="font-semibold text-[#9ACDD1]">
+                Causas
+              </h4>
+
+              <p class="text-zinc-700">
+                Alterações genéticas nas células musculares.
+              </p>
+
+              <p class="text-zinc-600">
+                Na maioria dos casos não existe uma causa definida.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 bg-[#E6DFC0]/20 rounded-lg flex items-center justify-center flex-shrink-0">
+              🩺
+            </div>
+
+            <div>
+              <h4 class="font-semibold text-[#E6DFC0]">
+                Diagnóstico
+              </h4>
+
+              <p class="text-zinc-700">
+                Exame físico, ultrassom, tomografia,
+                ressonância magnética e biópsia.
+              </p>
+
+              <div class="mt-8 pt-6 border-t border-zinc-200">
+
+            <h4 class="text-[#B39DDB] font-semibold mb-3">
+              💊 Tratamento
+            </h4>
+            <p class="text-zinc-700">
+              O tratamento depende do local e estágio do tumor,
+              podendo envolver quimioterapia, cirurgia e radioterapia.
+            </p>
+
+          </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- CARD DIREITA -->
+      <div class="bg-white rounded-3xl p-8 border border-[#9ACDD1]/30">
+
+        <h3 class="text-2xl font-semibold mb-6 text-zinc-900">
+          🥗 Alimentação Durante o Tratamento
+        </h3>
+
+        <p class="text-zinc-700 leading-relaxed">
+          Uma alimentação adequada ajuda a manter a energia,
+          fortalecer o organismo e contribuir para uma melhor
+          recuperação durante o tratamento.
+        </p>
+
+        <div class="mt-8 pt-8 border-t border-zinc-200">
+
+          <h4 class="text-[#9ACDD1] font-bold mb-4">
+            ✅ Recomendado
+          </h4>
+
+          <ul class="space-y-3 text-zinc-700">
+            <li>🍗 Frango, peixe, ovos e carnes bem cozidas</li>
+            <li>🍚 Arroz, macarrão e batata</li>
+            <li>🥦 Cenoura, abóbora e chuchu cozidos</li>
+            <li>🍎 Banana, maçã e mamão higienizados</li>
+            <li>🥛 Leite pasteurizado e derivados</li>
+            <li>💧 Bastante água</li>
+          </ul>
+
+          <h4 class="text-[#E8B693] font-bold mt-8 mb-4">
+            🚫 Evitar
+          </h4>
+
+          <ul class="space-y-2 text-zinc-700">
+            <li>Alimentos crus mal higienizados</li>
+            <li>Carnes cruas ou mal passadas</li>
+            <li>Leite cru</li>
+            <li>Embutidos</li>
+            <li>Comida de procedência duvidosa</li>
+          </ul>
+
+          <div class="mt-8 p-4 rounded-2xl bg-[#E6DFC0]/10 border border-[#E6DFC0]/20">
+
+            <h4 class="font-semibold text-[#E6DFC0] mb-2">
+              ⚠ Cuidados Importantes
+            </h4>
+
+            <p class="text-zinc-700">
+              Higienizar bem os alimentos, comer várias
+              vezes ao dia em pequenas quantidades e adaptar
+              a alimentação caso haja enjoo.
+            </p>
+
+          </div>
+
+        
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+  <!-- Olhos -->
+ <section id="retinoblastoma" class="py-24 bg-white text-zinc-900">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="grid md:grid-cols-2 gap-12 items-start">
+
+      <!-- COLUNA ESQUERDA -->
+      <div>
+
+        <div class="w-20 h-20 rounded-full bg-cyan-500/10 flex items-center justify-center text-5xl">
+          👁️
+        </div>
+
+        <h2 class="text-5xl font-bold mt-6 mb-4">
+          Câncer nos Olhos
+        </h2>
+
+        <p class="text-cyan-400 text-xl font-medium">
+          Retinoblastoma
+        </p>
+
+        <div class="mt-8 space-y-8">
+
+          <!-- O QUE É -->
+          <div class="flex items-start gap-4 p-4 rounded-xl hover:bg-zinc-50 transition duration-300">
+
+            <div class="w-10 h-10 bg-cyan-500/10 rounded-lg flex items-center justify-center text-cyan-400 flex-shrink-0">
+              👁️
+            </div>
+
+            <div>
+              <h4 class="font-semibold text-lg">
+                O que é o Retinoblastoma
+              </h4>
+
+              <p class="text-zinc-600">
+                Tumor maligno que se desenvolve na retina, estrutura responsável pela visão.
+              </p>
+
+              <p class="text-zinc-600 mt-2">
+                Mais comum em crianças pequenas entre 0 e 5 anos.
+              </p>
+
+              <p class="text-zinc-600 mt-2">
+                Pode atingir apenas um olho ou ambos os olhos.
+              </p>
+            </div>
+
+          </div>
+
+          <!-- SINTOMAS -->
+          <div class="flex items-start gap-4 p-4 rounded-xl hover:bg-zinc-50 transition duration-300">
+
+            <div class="w-10 h-10 bg-amber-500/10 rounded-lg flex items-center justify-center text-amber-400 flex-shrink-0">
+              ⚠️
+            </div>
+
+            <div>
+              <h4 class="font-semibold text-lg">
+                Principais Sinais e Sintomas
+              </h4>
+
+              <p class="text-zinc-600">
+                Reflexo branco no olho ("olho de gato"), estrabismo,
+                vermelhidão ocular, diminuição da visão e dor ocular
+                em casos mais avançados.
+              </p>
+            </div>
+
+          </div>
+
+          <!-- CAUSAS -->
+          <div class="flex items-start gap-4 p-4 rounded-xl hover:bg-zinc-50 transition duration-300">
+
+            <div class="w-10 h-10 bg-pink-500/10 rounded-lg flex items-center justify-center text-pink-400 flex-shrink-0">
+              🧬
+            </div>
+
+            <div>
+              <h4 class="font-semibold text-lg">
+                Causas
+              </h4>
+
+              <p class="text-zinc-600">
+                Alteração genética no gene RB1.
+                Pode ser hereditário ou surgir sem histórico familiar.
+              </p>
+            </div>
+
+          </div>
+
+          <!-- DIAGNÓSTICO -->
+          <div class="flex items-start gap-4 p-4 rounded-xl hover:bg-zinc-50 transition duration-300">
+
+            <div class="w-10 h-10 bg-green-500/10 rounded-lg flex items-center justify-center text-green-400 flex-shrink-0">
+              🔬
+            </div>
+
+            <div>
+              <h4 class="font-semibold text-lg">
+                Diagnóstico
+              </h4>
+
+              <p class="text-zinc-600">
+                Exame do fundo do olho, ultrassonografia ocular,
+                tomografia computadorizada e ressonância magnética.
+              </p>
+            </div>
+
+          </div>
+
+          <!-- TRATAMENTO -->
+          <div class="mt-8 pt-8 border-t border-zinc-200">
+
+            <h4 class="font-semibold text-cyan-400 mb-4">
+              💊 Tratamento
+            </h4>
+
+            <ul class="space-y-3 text-zinc-700">
+              <li>Quimioterapia</li>
+              <li>Laserterapia</li>
+              <li>Crioterapia</li>
+              <li>Radioterapia</li>
+              <li>Cirurgia em casos graves</li>
+            </ul>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- COLUNA DIREITA -->
+      <div class="bg-white rounded-3xl p-8 border border-zinc-200 shadow-2xl">
+
+        <h3 class="text-2xl font-semibold mb-6">
+          🥗 Alimentação Durante o Tratamento
+        </h3>
+
+        <p class="text-zinc-700 leading-relaxed">
+          Uma alimentação equilibrada ajuda a manter a energia,
+          fortalecer o sistema imunológico e auxiliar na recuperação
+          durante o tratamento do retinoblastoma.
+        </p>
+
+        <div class="mt-8 border-t border-zinc-200 pt-8">
+
+          <h4 class="font-semibold text-green-400 mb-4">
+            ✅ Recomendado
+          </h4>
+
+          <ul class="space-y-3 text-zinc-700">
+            <li>🍗 Frango, peixe e ovos bem cozidos</li>
+            <li>🍚 Arroz, batata e macarrão</li>
+            <li>🥕 Cenoura e abóbora cozidas</li>
+            <li>🍎 Banana, maçã e mamão bem higienizados</li>
+            <li>🥛 Leite pasteurizado</li>
+            <li>💧 Bastante água</li>
+          </ul>
+
+          <h4 class="font-semibold text-red-400 mt-8 mb-4">
+            🚫 Evitar
+          </h4>
+
+          <ul class="space-y-3 text-zinc-700">
+            <li>Alimentos crus mal lavados</li>
+            <li>Carnes cruas ou mal passadas</li>
+            <li>Leite não pasteurizado</li>
+            <li>Comida de rua</li>
+          </ul>
+
+          <div class="mt-8 p-5 rounded-xl bg-white border border-zinc-200">
+
+            <h4 class="font-semibold text-amber-400 mb-3">
+              ⚠ Cuidados Importantes
+            </h4>
+
+            <p class="text-zinc-600 text-sm leading-relaxed">
+              O diagnóstico precoce aumenta significativamente as chances
+              de cura. Observar fotografias da criança pode ajudar na
+              identificação do reflexo branco característico da doença.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+  <!-- OSSOS -->
+  <section id="osteossarcoma" class="py-24 bg-white text-zinc-900">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div>
+          <div class="text-5xl">🦴</div>
+          <h2 class="text-5xl font-bold mt-6 mb-4">Câncer nos Ossos</h2>
+          <p class="text-cyan-400 text-xl font-medium">Osteossarcoma</p>
+          <div class="mt-8 space-y-8">
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 bg-cyan-500/10 rounded-lg flex items-center justify-center text-cyan-400 flex-shrink-0">🦴</div>
+              <div>
+                <h4 class="font-semibold text-lg">O que é</h4>
+                <p class="text-zinc-600">Tumor maligno que se origina nas células que formam o osso. É mais comum em crianças e adolescentes.</p>
+                <p class="text-zinc-600 mt-2"><strong>Locais mais atingidos:</strong> fêmur (coxa), tíbia (perna) e úmero (braço).</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 bg-amber-500/10 rounded-lg flex items-center justify-center text-amber-400 flex-shrink-0">⚠️</div>
+              <div>
+                <h4 class="font-semibold text-lg">Principais Sintomas</h4>
+                <p class="text-zinc-600">Dor óssea, principalmente à noite, inchaço local, dificuldade para movimentar e fraturas sem trauma importante.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 bg-pink-500/10 rounded-lg flex items-center justify-center text-pink-400 flex-shrink-0">🧬</div>
+              <div>
+                <h4 class="font-semibold text-lg">Causas</h4>
+                <p class="text-zinc-600">Relacionadas principalmente a alterações genéticas. Ainda não existe uma causa totalmente definida.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 bg-green-500/10 rounded-lg flex items-center justify-center text-green-400 flex-shrink-0">🔬</div>
+              <div>
+                <h4 class="font-semibold text-lg">Diagnóstico</h4>
+                <p class="text-zinc-600">Raio-X, tomografia, ressonância magnética e biópsia, que confirma o tipo do tumor.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="bg-zinc-50 rounded-3xl p-8 border border-cyan-500/20">
+          <h3 class="text-2xl font-semibold mb-6">🥗 Alimentação Durante o Tratamento</h3>
+          <p class="text-zinc-700 leading-relaxed">Uma alimentação adequada ajuda a manter a energia, fortalecer o organismo e auxiliar na recuperação durante o tratamento do osteossarcoma.</p>
+          <div class="mt-8 border-t border-zinc-200 pt-8">
+            <h4 class="font-semibold text-green-400 mb-4">✅ Recomendado</h4>
+            <ul class="space-y-3 text-zinc-700">
+              <li>🍗 Proteínas: frango, carne bem cozida, peixe e ovos</li>
+              <li>🍚 Energéticos: arroz, macarrão, batata e mandioca</li>
+              <li>🥦 Legumes cozidos: cenoura, abóbora e beterraba</li>
+              <li>🍎 Frutas bem higienizadas: banana, maçã e mamão</li>
+              <li>🥛 Leite pasteurizado e derivados</li>
+              <li>💧 Bastante água</li>
+            </ul>
+            <h4 class="font-semibold text-red-400 mt-8 mb-4">🚫 Evitar</h4>
+            <ul class="space-y-3 text-zinc-700">
+              <li>Carnes cruas ou mal passadas</li>
+              <li>Alimentos crus mal lavados</li>
+              <li>Leite não pasteurizado</li>
+              <li>Embutidos</li>
+              <li>Comida de rua</li>
+            </ul>
+            <div class="mt-8 pt-8 border-t border-zinc-200">
+              <h4 class="font-semibold text-cyan-400 mb-4">💊 Tratamento</h4>
+              <ul class="space-y-3 text-zinc-700">
+                <li>Quimioterapia</li>
+                <li>Cirurgia para retirada do tumor</li>
+              </ul>
+            </div>
+            <div class="mt-8 p-5 rounded-xl bg-white border border-zinc-200">
+              <h4 class="font-semibold text-amber-400 mb-3">⚠ Cuidados Importantes</h4>
+              <p class="text-zinc-600 text-sm leading-relaxed">Higienização rigorosa dos alimentos, fracionar as refeições ao longo do dia, manter boa hidratação e observar perda de peso ou diminuição do apetite durante o tratamento.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sarcomadeewing" class="py-24 bg-white text-zinc-900">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div>
+          <div class="text-5xl">🧬</div>
+          <h2 class="text-5xl font-bold mt-6 mb-4">Câncer nos Ossos</h2>
+          <p class="text-purple-400 text-xl font-medium">Sarcoma de Ewing</p>
+          <div class="mt-8 space-y-8">
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 bg-purple-500/10 rounded-lg flex items-center justify-center text-purple-400 flex-shrink-0">🧬</div>
+              <div>
+                <h4 class="font-semibold text-lg">O que é</h4>
+                <p class="text-zinc-600">Tumor maligno raro que pode surgir no osso ou nos tecidos ao redor. É mais comum em crianças e jovens.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 bg-amber-500/10 rounded-lg flex items-center justify-center text-amber-400 flex-shrink-0">⚠️</div>
+              <div>
+                <h4 class="font-semibold text-lg">Principais Sintomas</h4>
+                <p class="text-zinc-600">Dor intensa no local, febre, inchaço, cansaço e sinais que podem ser confundidos com infecção.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 bg-pink-500/10 rounded-lg flex items-center justify-center text-pink-400 flex-shrink-0">🧬</div>
+              <div>
+                <h4 class="font-semibold text-lg">Causas</h4>
+                <p class="text-zinc-600">Relacionadas principalmente a alterações genéticas. Ainda não existe uma causa totalmente definida.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 bg-green-500/10 rounded-lg flex items-center justify-center text-green-400 flex-shrink-0">🔬</div>
+              <div>
+                <h4 class="font-semibold text-lg">Diagnóstico</h4>
+                <p class="text-zinc-600">Raio-X, tomografia, ressonância magnética e biópsia, que confirma o tipo do tumor.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="bg-zinc-50 rounded-3xl p-8 border border-purple-500/20">
+          <h3 class="text-2xl font-semibold mb-6">🥗 Alimentação Durante o Tratamento</h3>
+          <p class="text-zinc-700 leading-relaxed">Uma alimentação adequada ajuda a manter a energia, fortalecer o organismo e auxiliar na recuperação durante o tratamento do Sarcoma de Ewing.</p>
+          <div class="mt-8 border-t border-zinc-200 pt-8">
+            <h4 class="font-semibold text-green-400 mb-4">✅ Recomendado</h4>
+            <ul class="space-y-3 text-zinc-700">
+              <li>🍗 Proteínas: frango, carne bem cozida, peixe e ovos</li>
+              <li>🍚 Energéticos: arroz, macarrão, batata e mandioca</li>
+              <li>🥦 Legumes cozidos: cenoura, abóbora e beterraba</li>
+              <li>🍎 Frutas bem higienizadas: banana, maçã e mamão</li>
+              <li>🥛 Leite pasteurizado e derivados</li>
+              <li>💧 Bastante água</li>
+            </ul>
+            <h4 class="font-semibold text-red-400 mt-8 mb-4">🚫 Evitar</h4>
+            <ul class="space-y-3 text-zinc-700">
+              <li>Carnes cruas ou mal passadas</li>
+              <li>Alimentos crus mal lavados</li>
+              <li>Leite não pasteurizado</li>
+              <li>Embutidos</li>
+              <li>Comida de rua</li>
+            </ul>
+            <div class="mt-8 pt-8 border-t border-zinc-200">
+              <h4 class="font-semibold text-purple-400 mb-4">💊 Tratamento</h4>
+              <ul class="space-y-3 text-zinc-700">
+                <li>Quimioterapia</li>
+                <li>Cirurgia para retirada do tumor</li>
+                <li>Radioterapia (mais comum no Sarcoma de Ewing)</li>
+              </ul>
+            </div>
+            <div class="mt-8 p-5 rounded-xl bg-white border border-zinc-200">
+              <h4 class="font-semibold text-amber-400 mb-3">⚠ Cuidados Importantes</h4>
+              <p class="text-zinc-600 text-sm leading-relaxed">Higienização rigorosa dos alimentos, fracionar as refeições ao longo do dia, manter boa hidratação e observar perda de peso ou diminuição do apetite durante o tratamento.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<section id="tumordewilms" class="py-24 bg-white text-zinc-900">
+    <div class="max-w-6xl mx-auto px-6"><div class="grid md:grid-cols-2 gap-12 items-start"><div><h2 class="text-5xl font-bold mt-6 mb-4">Rins</h2><p class="text-cyan-400 text-xl font-medium mb-10">Tumor de Wilms (Nefroblastoma)</p><div class="space-y-8"><div class="flex items-start gap-4"><div class="w-8 h-8 bg-zinc-50 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">🔍</div><div><h4 class="font-semibold text-zinc-900 mb-1">O que é</h4><p class="text-zinc-600 leading-relaxed">Tumor maligno que se desenvolve nos rins. É mais comum em crianças pequenas, geralmente até 5 anos, e costuma afetar apenas um rim, podendo atingir os dois.</p></div></div><div class="flex items-start gap-4"><div class="w-8 h-8 bg-zinc-50 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">⚠</div><div><h4 class="font-semibold text-zinc-900 mb-1">Sinais e sintomas</h4><p class="text-zinc-600 leading-relaxed">Inchaço ou massa abdominal, dor abdominal, sangue na urina, febre, pressão alta e perda de apetite.</p></div></div><div class="flex items-start gap-4"><div class="w-8 h-8 bg-zinc-50 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">🧬</div><div><h4 class="font-semibold text-zinc-900 mb-1">Causas</h4><p class="text-zinc-600 leading-relaxed">Alterações genéticas, podendo estar associado a síndromes congênitas em alguns casos.</p></div></div><div class="flex items-start gap-4"><div class="w-8 h-8 bg-zinc-50 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">🩺</div><div><h4 class="font-semibold text-zinc-900 mb-1">Diagnóstico</h4><p class="text-zinc-600 leading-relaxed">Exame físico, ultrassonografia abdominal, tomografia, ressonância, exames de urina e sangue.</p></div></div><div class="flex items-start gap-4"><div class="w-8 h-8 bg-zinc-50 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">💊</div><div><h4 class="font-semibold text-zinc-900 mb-1">Tratamento</h4><p class="text-zinc-600 leading-relaxed">Cirurgia para retirada do rim afetado, quimioterapia e radioterapia em alguns casos.</p></div></div></div></div><div class="bg-zinc-50 rounded-3xl p-8 border border-zinc-200"><h3 class="text-2xl font-bold mb-6">🥗 Alimentação Durante o Tratamento</h3><div class="space-y-6"><div><h4 class="text-green-400 font-semibold mb-4">✅ Recomendado</h4><ul class="space-y-3 text-zinc-700"><li>🍗 Proteínas: frango, peixe, carne bem cozida e ovos</li><li>🍚 Energéticos: arroz, macarrão, batata e mandioca</li><li>🥦 Legumes cozidos: cenoura, abóbora e chuchu</li><li>🍎 Frutas bem higienizadas: banana, maçã e mamão</li><li>🥛 Leite pasteurizado</li><li>💧 Bastante água</li></ul></div><div><h4 class="text-red-400 font-semibold mb-4">🚫 Evitar</h4><ul class="space-y-2 text-zinc-600 text-sm"><li>Alimentos crus mal higienizados</li><li>Carnes cruas ou mal passadas</li><li>Leite não pasteurizado</li><li>Embutidos</li><li>Comida de rua</li></ul></div><div class="pt-6 border-t border-zinc-200"><p class="text-zinc-600 text-sm leading-relaxed"><strong class="text-zinc-700">⚠ Cuidados importantes:</strong> controle da pressão arterial, fracionar refeições e acompanhar a função renal.</p></div></div></div></div></div>
+  </section>
+
+  <section id="carcinomaadrenocortal" class="py-24 bg-white text-zinc-900">
+    <div class="max-w-6xl mx-auto px-6"><div class="grid md:grid-cols-2 gap-12 items-start"><div><h2 class="text-5xl font-bold mt-6 mb-4">Glândulas Suprarrenais</h2><p class="text-[#9ACDD1] text-xl font-medium mb-10">Carcinoma Adrenocortical</p><div class="space-y-8"><div class="flex items-start gap-4"><div class="w-8 h-8 bg-zinc-50 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">🔍</div><div><h4 class="font-semibold text-zinc-900 mb-1">O que é</h4><p class="text-zinc-600 leading-relaxed">Tumor maligno que se desenvolve no córtex das glândulas suprarrenais, que ficam acima dos rins. Pode ocorrer em crianças, embora seja raro.</p></div></div><div class="flex items-start gap-4"><div class="w-8 h-8 bg-zinc-50 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">⚠</div><div><h4 class="font-semibold text-zinc-900 mb-1">Sinais e sintomas</h4><p class="text-zinc-600 leading-relaxed">Pode produzir hormônios. Em crianças, pode causar crescimento acelerado, puberdade precoce, aumento dos órgãos genitais e acne. Também pode causar ganho de peso, pressão alta, fraqueza e alterações hormonais.</p></div></div><div class="flex items-start gap-4"><div class="w-8 h-8 bg-zinc-50 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">🧬</div><div><h4 class="font-semibold text-zinc-900 mb-1">Causas</h4><p class="text-zinc-600 leading-relaxed">Alterações genéticas, podendo estar associado a síndromes hereditárias, como Li-Fraumeni.</p></div></div><div class="flex items-start gap-4"><div class="w-8 h-8 bg-zinc-50 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">🩺</div><div><h4 class="font-semibold text-zinc-900 mb-1">Diagnóstico</h4><p class="text-zinc-600 leading-relaxed">Exames de sangue para hormônios, tomografia, ressonância e avaliação clínica dos sinais hormonais.</p></div></div><div class="flex items-start gap-4"><div class="w-8 h-8 bg-zinc-50 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">💊</div><div><h4 class="font-semibold text-zinc-900 mb-1">Tratamento</h4><p class="text-zinc-600 leading-relaxed">Cirurgia, quimioterapia em casos mais avançados e medicamentos para controle hormonal.</p></div></div></div></div><div class="bg-zinc-50 rounded-3xl p-8 border border-cyan-500/20"><h3 class="text-2xl font-semibold mb-6">🥗 Alimentação Durante o Tratamento</h3><ul class="space-y-3 text-zinc-700"><li>🍗 Proteínas: frango, peixe e ovos bem cozidos</li><li>🍚 Energéticos: arroz, batata e macarrão</li><li>🥦 Legumes cozidos: cenoura, abóbora e chuchu</li><li>🍎 Frutas bem higienizadas: banana, maçã e mamão</li><li>🥛 Leite pasteurizado</li><li>💧 Bastante água</li></ul><h4 class="font-semibold text-red-400 mt-8 mb-4">🚫 Evitar</h4><ul class="space-y-3 text-zinc-700"><li>Alimentos ultraprocessados</li><li>Excesso de sal, principalmente em caso de pressão alta</li><li>Carnes cruas ou mal passadas</li><li>Leite não pasteurizado</li><li>Comida de rua</li></ul><div class="mt-8 p-5 rounded-xl bg-white border border-zinc-200"><h4 class="font-semibold text-amber-400 mb-3">⚠ Cuidados importantes</h4><p class="text-zinc-600 text-sm leading-relaxed">Controle da pressão arterial, acompanhamento hormonal, alimentação equilibrada e refeições fracionadas.</p></div></div></div></div>
+  </section>
+
+  <section id="leucemialinfoblasticaaguda" class="py-24 bg-white text-zinc-900">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="grid md:grid-cols-2 gap-12 items-start">
+        <div>
+          <div class="mb-6 text-5xl">🩸</div>
+          <h2 class="text-5xl font-bold mt-6 mb-4">Câncer do Sangue</h2>
+          <p class="text-cyan-600 text-xl font-medium mb-10">Leucemia Linfoblástica Aguda (LLA)</p>
+          <div class="space-y-8">
+            <div class="flex items-start gap-4"><div class="w-8 h-8 bg-zinc-100 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">🔍</div><div><h4 class="font-semibold text-zinc-900 mb-1">O que é</h4><p class="text-zinc-600 leading-relaxed">Tipo de câncer que afeta os linfócitos, glóbulos brancos imaturos. É mais comum em crianças e tem evolução rápida. A medula óssea produz células defeituosas que não combatem infecções.</p></div></div>
+            <div class="flex items-start gap-4"><div class="w-8 h-8 bg-zinc-100 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">⚠</div><div><h4 class="font-semibold text-zinc-900 mb-1">Sintomas</h4><p class="text-zinc-600 leading-relaxed">Febre, cansaço intenso, palidez, manchas roxas, sangramentos fáceis e dor nos ossos.</p></div></div>
+            <div class="flex items-start gap-4"><div class="w-8 h-8 bg-zinc-100 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">💊</div><div><h4 class="font-semibold text-zinc-900 mb-1">Tratamento</h4><p class="text-zinc-600 leading-relaxed">Quimioterapia e, em alguns casos, transplante de medula óssea.</p></div></div>
+          </div>
+        </div>
+        <div class="bg-zinc-50 rounded-3xl p-8 border border-zinc-200">
+          <h3 class="text-2xl font-bold mb-6">🥗 Alimentação Durante o Tratamento</h3>
+          <p class="text-zinc-700 leading-relaxed mb-8">A alimentação adequada ajuda na recuperação, na energia e na redução do risco de infecções durante o tratamento da leucemia.</p>
+          <h4 class="text-green-600 font-semibold mb-4">✅ Alimentos RECOMENDADOS</h4>
+          <ul class="space-y-3 text-zinc-700"><li>🍗 Proteínas: frango bem cozido, carne bovina bem passada, peixe cozido ou assado, ovos bem cozidos, feijão, lentilha e grão-de-bico</li><li>🍚 Energéticos: arroz, macarrão, batata, mandioca, inhame e pães</li><li>🥦 Verduras e legumes: cenoura, abóbora, chuchu, abobrinha, beterraba e brócolis, preferindo cozidos</li><li>🍎 Frutas seguras: banana, maçã sem casca, pera, mamão e laranja, sempre bem lavadas ou descascadas</li><li>🥛 Outros: leite pasteurizado, iogurte, queijo e água filtrada ou fervida</li></ul>
+          <h4 class="text-red-500 font-semibold mt-8 mb-4">🚫 Alimentos que DEVEM SER EVITADOS</h4>
+          <ul class="space-y-3 text-zinc-700"><li>Alimentos crus mal higienizados</li><li>Sushi e carnes cruas ou mal passadas</li><li>Ovos crus ou gema mole</li><li>Leite não pasteurizado</li><li>Queijos artesanais não seguros</li><li>Embutidos</li><li>Comida de rua ou de procedência duvidosa</li></ul>
+          <div class="mt-8 p-5 rounded-xl bg-white border border-zinc-200"><h4 class="font-semibold text-amber-500 mb-3">⚠ Cuidados importantes</h4><p class="text-zinc-600 text-sm leading-relaxed">Lavar bem as mãos antes de comer, higienizar frutas e verduras com água + hipoclorito, evitar alimentos fora da geladeira por muito tempo, comer alimentos sempre frescos e evitar contato com alimentos contaminados.</p></div>
+          <div class="mt-6 p-5 rounded-xl bg-zinc-50 border border-zinc-200"><h4 class="font-semibold text-cyan-600 mb-3">💡 Dica de ouro</h4><p class="text-zinc-600 text-sm leading-relaxed">Comer em pequenas quantidades várias vezes ao dia, beber bastante água e adaptar a alimentação conforme náuseas ou falta de apetite.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="leucemiamieloideaguda" class="py-24 bg-zinc-50 text-zinc-900">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="grid md:grid-cols-2 gap-12 items-start">
+        <div>
+          <div class="mb-6 text-5xl">🩸</div>
+          <h2 class="text-5xl font-bold mt-6 mb-4">Câncer do Sangue</h2>
+          <p class="text-cyan-600 text-xl font-medium mb-10">Leucemia Mieloide Aguda (LMA)</p>
+          <div class="space-y-8">
+            <div class="flex items-start gap-4"><div class="w-8 h-8 bg-white rounded-lg flex items-center justify-center flex-shrink-0 mt-1">🔍</div><div><h4 class="font-semibold text-zinc-900 mb-1">O que é</h4><p class="text-zinc-600 leading-relaxed">Afeta células mieloides, que originam vários tipos de células do sangue. É mais comum em adultos e também tem evolução rápida.</p></div></div>
+            <div class="flex items-start gap-4"><div class="w-8 h-8 bg-white rounded-lg flex items-center justify-center flex-shrink-0 mt-1">⚠</div><div><h4 class="font-semibold text-zinc-900 mb-1">Sintomas</h4><p class="text-zinc-600 leading-relaxed">Fraqueza, infecções frequentes, sangramentos e falta de ar, semelhantes aos da LLA.</p></div></div>
+            <div class="flex items-start gap-4"><div class="w-8 h-8 bg-white rounded-lg flex items-center justify-center flex-shrink-0 mt-1">💊</div><div><h4 class="font-semibold text-zinc-900 mb-1">Tratamento</h4><p class="text-zinc-600 leading-relaxed">Quimioterapia intensiva e pode incluir transplante de medula óssea.</p></div></div>
+          </div>
+        </div>
+        <div class="bg-white rounded-3xl p-8 border border-zinc-200">
+          <h3 class="text-2xl font-bold mb-6">🥗 Alimentação Durante o Tratamento</h3>
+          <p class="text-zinc-700 leading-relaxed mb-8">A alimentação é semelhante à recomendada na leucemia linfoblástica aguda, com foco em proteção contra infecções e boa recuperação.</p>
+          <h4 class="text-green-600 font-semibold mb-4">✅ Alimentos RECOMENDADOS</h4>
+          <ul class="space-y-3 text-zinc-700"><li>🍗 Proteínas: frango bem cozido, carne bovina bem passada, peixe cozido ou assado, ovos bem cozidos, feijão, lentilha e grão-de-bico</li><li>🍚 Energéticos: arroz, macarrão, batata, mandioca, inhame e pães</li><li>🥦 Verduras e legumes bem higienizados, preferindo os cozidos</li><li>🍎 Frutas seguras sempre bem lavadas ou descascadas</li><li>🥛 Leite pasteurizado, iogurte, queijo e água filtrada ou fervida</li></ul>
+          <h4 class="text-red-500 font-semibold mt-8 mb-4">🚫 Alimentos que DEVEM SER EVITADOS</h4>
+          <ul class="space-y-3 text-zinc-700"><li>Alimentos crus mal higienizados</li><li>Carnes cruas ou mal passadas</li><li>Ovos crus ou gema mole</li><li>Leite não pasteurizado</li><li>Embutidos e comida de rua</li></ul>
+          <div class="mt-8 p-5 rounded-xl bg-zinc-50 border border-zinc-200"><h4 class="font-semibold text-amber-500 mb-3">⚠ Cuidados importantes</h4><p class="text-zinc-600 text-sm leading-relaxed">Lavar bem as mãos, higienizar frutas e verduras corretamente, fracionar refeições e adaptar a alimentação conforme náuseas ou falta de apetite.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<section id="linfomadehodgkin" class="py-24 bg-white text-zinc-900">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="grid md:grid-cols-2 gap-12 items-start">
+        <div>
+          <div class="mb-6 text-5xl">🩺</div>
+          <h2 class="text-5xl font-bold mt-6 mb-4">Câncer do Sistema Linfático</h2>
+          <p class="text-cyan-600 text-xl font-medium mb-10">Linfoma de Hodgkin</p>
+          <div class="space-y-8">
+            <div class="flex items-start gap-4">
+              <div class="w-8 h-8 bg-zinc-100 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">🔹</div>
+              <div>
+                <h4 class="font-semibold text-zinc-900 mb-1">O que é o sistema linfático</h4>
+                <p class="text-zinc-600 leading-relaxed">Conjunto de órgãos e tecidos que ajudam na defesa do corpo. Inclui linfonodos (ínguas), baço, timo e vasos linfáticos.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-8 h-8 bg-zinc-100 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">🧬</div>
+              <div>
+                <h4 class="font-semibold text-zinc-900 mb-1">O que é</h4>
+                <p class="text-zinc-600 leading-relaxed">Tipo de câncer que atinge os linfonodos. É caracterizado pela presença das células de Reed-Sternberg e é mais comum em jovens.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-8 h-8 bg-zinc-100 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">⚠</div>
+              <div>
+                <h4 class="font-semibold text-zinc-900 mb-1">Sintomas</h4>
+                <p class="text-zinc-600 leading-relaxed">Aumento dos linfonodos, principalmente no pescoço, febre, suor noturno, perda de peso e coceira no corpo.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-8 h-8 bg-zinc-100 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">🧾</div>
+              <div>
+                <h4 class="font-semibold text-zinc-900 mb-1">Causas</h4>
+                <p class="text-zinc-600 leading-relaxed">Alterações genéticas, sistema imunológico enfraquecido e, em alguns casos, infecções virais.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-8 h-8 bg-zinc-100 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">🩺</div>
+              <div>
+                <h4 class="font-semibold text-zinc-900 mb-1">Diagnóstico</h4>
+                <p class="text-zinc-600 leading-relaxed">Exame físico dos linfonodos, exames de imagem e biópsia para confirmar o tipo de linfoma.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-8 h-8 bg-zinc-100 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">💊</div>
+              <div>
+                <h4 class="font-semibold text-zinc-900 mb-1">Tratamento</h4>
+                <p class="text-zinc-600 leading-relaxed">Quimioterapia, radioterapia e imunoterapia em alguns casos.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="bg-zinc-50 rounded-3xl p-8 border border-zinc-200">
+          <h3 class="text-2xl font-bold mb-6">🥗 Alimentação Durante o Tratamento</h3>
+          <p class="text-zinc-700 leading-relaxed mb-8">Uma alimentação adequada ajuda a manter a energia, fortalecer o organismo e reduzir os riscos de infecção durante o tratamento.</p>
+          <div>
+            <h4 class="text-green-600 font-semibold mb-4">✅ Recomendado</h4>
+            <ul class="space-y-3 text-zinc-700">
+              <li>🍗 Frango, peixe, carne bem cozida e ovos</li>
+              <li>🍚 Arroz, macarrão e batata</li>
+              <li>🥦 Cenoura, abóbora e chuchu cozidos</li>
+              <li>🍎 Banana, maçã e mamão bem higienizados</li>
+              <li>🥛 Leite pasteurizado</li>
+              <li>💧 Bastante água</li>
+            </ul>
+            <h4 class="text-red-500 font-semibold mt-8 mb-4">🚫 Evitar</h4>
+            <ul class="space-y-3 text-zinc-700">
+              <li>Alimentos crus mal higienizados</li>
+              <li>Carnes cruas ou mal passadas</li>
+              <li>Leite cru</li>
+              <li>Embutidos</li>
+              <li>Comida de rua</li>
+            </ul>
+            <div class="mt-8 p-5 rounded-xl bg-white border border-zinc-200">
+              <h4 class="font-semibold text-amber-500 mb-3">⚠ Cuidados importantes</h4>
+              <p class="text-zinc-600 text-sm leading-relaxed">Higienização rigorosa dos alimentos, comer em pequenas quantidades várias vezes ao dia e atenção à imunidade baixa.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="linfomanaohodgkin" class="py-24 bg-zinc-50 text-zinc-900">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="grid md:grid-cols-2 gap-12 items-start">
+        <div>
+          <div class="mb-6 text-5xl">🩺</div>
+          <h2 class="text-5xl font-bold mt-6 mb-4">Câncer do Sistema Linfático</h2>
+          <p class="text-cyan-600 text-xl font-medium mb-10">Linfoma não-Hodgkin</p>
+          <div class="space-y-8">
+            <div class="flex items-start gap-4">
+              <div class="w-8 h-8 bg-white rounded-lg flex items-center justify-center flex-shrink-0 mt-1">🔬</div>
+              <div>
+                <h4 class="font-semibold text-zinc-900 mb-1">O que é</h4>
+                <p class="text-zinc-600 leading-relaxed">Grupo de vários tipos de linfomas, mais comuns que o de Hodgkin. Pode evoluir de forma lenta ou agressiva.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-8 h-8 bg-white rounded-lg flex items-center justify-center flex-shrink-0 mt-1">⚠</div>
+              <div>
+                <h4 class="font-semibold text-zinc-900 mb-1">Sintomas</h4>
+                <p class="text-zinc-600 leading-relaxed">Ínguas pelo corpo, cansaço, febre, perda de peso e infecções frequentes.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-8 h-8 bg-white rounded-lg flex items-center justify-center flex-shrink-0 mt-1">🧾</div>
+              <div>
+                <h4 class="font-semibold text-zinc-900 mb-1">Causas</h4>
+                <p class="text-zinc-600 leading-relaxed">Alterações genéticas, sistema imunológico enfraquecido e, em alguns casos, infecções virais.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-8 h-8 bg-white rounded-lg flex items-center justify-center flex-shrink-0 mt-1">🩺</div>
+              <div>
+                <h4 class="font-semibold text-zinc-900 mb-1">Diagnóstico</h4>
+                <p class="text-zinc-600 leading-relaxed">Exame físico, exames de imagem e biópsia para confirmar o tipo de linfoma.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-8 h-8 bg-white rounded-lg flex items-center justify-center flex-shrink-0 mt-1">💊</div>
+              <div>
+                <h4 class="font-semibold text-zinc-900 mb-1">Tratamento</h4>
+                <p class="text-zinc-600 leading-relaxed">Quimioterapia, radioterapia e imunoterapia em alguns casos.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="bg-white rounded-3xl p-8 border border-zinc-200">
+          <h3 class="text-2xl font-bold mb-6">🥗 Alimentação Durante o Tratamento</h3>
+          <p class="text-zinc-700 leading-relaxed mb-8">Uma alimentação adequada ajuda a manter a energia, fortalecer o organismo e reduzir os riscos de infecção durante o tratamento.</p>
+          <h4 class="text-green-600 font-semibold mb-4">✅ Recomendado</h4>
+          <ul class="space-y-3 text-zinc-700">
+            <li>🍗 Frango, peixe, carne bem cozida e ovos</li>
+            <li>🍚 Arroz, macarrão e batata</li>
+            <li>🥦 Cenoura, abóbora e chuchu cozidos</li>
+            <li>🍎 Banana, maçã e mamão bem higienizados</li>
+            <li>🥛 Leite pasteurizado</li>
+            <li>💧 Bastante água</li>
+          </ul>
+          <h4 class="text-red-500 font-semibold mt-8 mb-4">🚫 Evitar</h4>
+          <ul class="space-y-3 text-zinc-700">
+            <li>Alimentos crus mal higienizados</li>
+            <li>Carnes cruas ou mal passadas</li>
+            <li>Leite cru</li>
+            <li>Embutidos</li>
+            <li>Comida de rua</li>
+          </ul>
+          <div class="mt-8 p-5 rounded-xl bg-zinc-50 border border-zinc-200">
+            <h4 class="font-semibold text-amber-500 mb-3">⚠ Cuidados importantes</h4>
+            <p class="text-zinc-600 text-sm leading-relaxed">Higienização rigorosa dos alimentos, comer em pequenas quantidades várias vezes ao dia e atenção à imunidade baixa.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<section id="tumorescerebrais" class="py-24 bg-white text-zinc-900">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="grid md:grid-cols-2 gap-12 items-start">
+        <div>
+          <div class="mb-6 text-5xl">🧠</div>
+          <h2 class="text-5xl font-bold mt-6 mb-4">Câncer no Sistema Nervoso</h2>
+          <p class="text-cyan-600 text-xl font-medium mb-10">Tumores cerebrais</p>
+          <div class="space-y-8">
+            <div class="flex items-start gap-4"><div class="w-8 h-8 bg-zinc-100 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">🔹</div><div><h4 class="font-semibold text-zinc-900 mb-1">O que é</h4><p class="text-zinc-600 leading-relaxed">Crescimento anormal de células no cérebro. Podem ser benignos ou malignos e afetar funções como fala, visão e coordenação.</p></div></div>
+            <div class="flex items-start gap-4"><div class="w-8 h-8 bg-zinc-100 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">⚠</div><div><h4 class="font-semibold text-zinc-900 mb-1">Sintomas</h4><p class="text-zinc-600 leading-relaxed">Dor de cabeça persistente, vômitos, convulsões e alterações de comportamento.</p></div></div>
+            <div class="flex items-start gap-4"><div class="w-8 h-8 bg-zinc-100 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">💊</div><div><h4 class="font-semibold text-zinc-900 mb-1">Tratamento</h4><p class="text-zinc-600 leading-relaxed">Pode envolver cirurgia, radioterapia e quimioterapia, de acordo com o tipo e a avaliação médica.</p></div></div>
+          </div>
+        </div>
+        <div class="bg-zinc-50 rounded-3xl p-8 border border-zinc-200">
+          <h3 class="text-2xl font-bold mb-6">🥗 Alimentação Durante o Tratamento</h3>
+          <p class="text-zinc-700 leading-relaxed mb-8">Durante cirurgia, quimioterapia ou radioterapia, a alimentação ajuda muito na recuperação.</p>
+          <h4 class="text-green-600 font-semibold mb-4">✅ Alimentos recomendados</h4>
+          <ul class="space-y-3 text-zinc-700"><li>🍗 Proteínas: frango, peixe, carne bem cozida, ovos bem cozidos, feijão e lentilha</li><li>🍚 Energia: arroz, macarrão, batata, mandioca e pães</li><li>🥦 Legumes e verduras: cenoura, abóbora, chuchu, beterraba e brócolis, preferencialmente cozidos</li><li>🍎 Frutas: banana, maçã, mamão, pera e laranja, sempre bem higienizadas</li><li>🥛 Leite pasteurizado, iogurte e bastante água</li></ul>
+          <h4 class="text-red-500 font-semibold mt-8 mb-4">🚫 Evitar</h4>
+          <ul class="space-y-3 text-zinc-700"><li>Alimentos crus mal higienizados</li><li>Carnes cruas ou mal passadas</li><li>Sushi</li><li>Leite cru</li><li>Embutidos</li><li>Comida de rua</li></ul>
+          <div class="mt-8 p-5 rounded-xl bg-white border border-zinc-200"><h4 class="font-semibold text-amber-500 mb-3">⚠ Cuidados importantes</h4><p class="text-zinc-600 text-sm leading-relaxed">Higienização rigorosa dos alimentos, evitar contaminação quando a imunidade estiver baixa, fracionar refeições e adaptar a alimentação conforme enjoo ou falta de apetite.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="meduloblastoma" class="py-24 bg-zinc-50 text-zinc-900">
+    <div class="max-w-6xl mx-auto px-6"><div class="grid md:grid-cols-2 gap-12 items-start"><div><div class="mb-6 text-5xl">🧠</div><h2 class="text-5xl font-bold mt-6 mb-4">Câncer no Sistema Nervoso</h2><p class="text-cyan-600 text-xl font-medium mb-10">Meduloblastoma</p><div class="space-y-8"><div class="flex items-start gap-4"><div class="w-8 h-8 bg-white rounded-lg flex items-center justify-center flex-shrink-0 mt-1">🔹</div><div><h4 class="font-semibold text-zinc-900 mb-1">O que é</h4><p class="text-zinc-600 leading-relaxed">Tumor maligno mais comum em crianças. Surge no cerebelo, região responsável pelo equilíbrio e pela coordenação.</p></div></div><div class="flex items-start gap-4"><div class="w-8 h-8 bg-white rounded-lg flex items-center justify-center flex-shrink-0 mt-1">⚠</div><div><h4 class="font-semibold text-zinc-900 mb-1">Sintomas</h4><p class="text-zinc-600 leading-relaxed">Desequilíbrio, dificuldade para andar, náuseas e vômitos.</p></div></div><div class="flex items-start gap-4"><div class="w-8 h-8 bg-white rounded-lg flex items-center justify-center flex-shrink-0 mt-1">💊</div><div><h4 class="font-semibold text-zinc-900 mb-1">Tratamento</h4><p class="text-zinc-600 leading-relaxed">Remoção cirúrgica do tumor, quimioterapia e, dependendo da idade e do caso, radioterapia.</p></div></div></div></div><div class="bg-white rounded-3xl p-8 border border-zinc-200"><h3 class="text-2xl font-bold mb-6">🥗 Alimentação Durante o Tratamento</h3><p class="text-zinc-700 leading-relaxed mb-8">A alimentação ajuda na recuperação e no suporte ao organismo durante o tratamento.</p><h4 class="text-green-600 font-semibold mb-4">✅ Recomendado</h4><ul class="space-y-3 text-zinc-700"><li>Frango, peixe, carne bem cozida, ovos bem cozidos e feijão</li><li>Arroz, macarrão, batata, mandioca e pães</li><li>Legumes cozidos como cenoura, abóbora, chuchu, beterraba e brócolis</li><li>Frutas bem higienizadas como banana, maçã, mamão, pera e laranja</li><li>Leite pasteurizado, iogurte e bastante água</li></ul><h4 class="text-red-500 font-semibold mt-8 mb-4">🚫 Evitar</h4><ul class="space-y-3 text-zinc-700"><li>Alimentos crus mal higienizados</li><li>Carnes cruas ou mal passadas</li><li>Sushi, leite cru, embutidos e comida de rua</li></ul><div class="mt-8 p-5 rounded-xl bg-zinc-50 border border-zinc-200"><h4 class="font-semibold text-amber-500 mb-3">⚠ Cuidados importantes</h4><p class="text-zinc-600 text-sm leading-relaxed">Fracionar refeições e adaptar a alimentação conforme enjoo ou falta de apetite.</p></div></div></div></div>
+  </section>
+
+  <section id="astrocitoma" class="py-24 bg-white text-zinc-900">
+    <div class="max-w-6xl mx-auto px-6"><div class="grid md:grid-cols-2 gap-12 items-start"><div><div class="mb-6 text-5xl">🧠</div><h2 class="text-5xl font-bold mt-6 mb-4">Câncer no Sistema Nervoso</h2><p class="text-cyan-600 text-xl font-medium mb-10">Astrocitoma</p><div class="space-y-8"><div class="flex items-start gap-4"><div class="w-8 h-8 bg-zinc-100 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">🔹</div><div><h4 class="font-semibold text-zinc-900 mb-1">O que é</h4><p class="text-zinc-600 leading-relaxed">Tem origem nas células chamadas astrócitos e pode variar de baixo a alto grau, sendo menos ou mais agressivo.</p></div></div><div class="flex items-start gap-4"><div class="w-8 h-8 bg-zinc-100 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">⚠</div><div><h4 class="font-semibold text-zinc-900 mb-1">Sintomas</h4><p class="text-zinc-600 leading-relaxed">Convulsões, dor de cabeça e déficits neurológicos.</p></div></div><div class="flex items-start gap-4"><div class="w-8 h-8 bg-zinc-100 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">💊</div><div><h4 class="font-semibold text-zinc-900 mb-1">Tratamento</h4><p class="text-zinc-600 leading-relaxed">Pode envolver cirurgia, radioterapia e quimioterapia, conforme o grau e a localização do tumor.</p></div></div></div></div><div class="bg-zinc-50 rounded-3xl p-8 border border-zinc-200"><h3 class="text-2xl font-bold mb-6">🥗 Alimentação Durante o Tratamento</h3><p class="text-zinc-700 leading-relaxed mb-8">A alimentação ajuda a fortalecer o organismo durante o tratamento.</p><h4 class="text-green-600 font-semibold mb-4">✅ Recomendado</h4><ul class="space-y-3 text-zinc-700"><li>Frango, peixe, carne bem cozida, ovos bem cozidos e feijão</li><li>Arroz, macarrão, batata, mandioca e pães</li><li>Legumes e verduras cozidos</li><li>Frutas sempre bem higienizadas</li><li>Leite pasteurizado, iogurte e bastante água</li></ul><h4 class="text-red-500 font-semibold mt-8 mb-4">🚫 Evitar</h4><ul class="space-y-3 text-zinc-700"><li>Alimentos crus mal higienizados</li><li>Carnes cruas ou mal passadas</li><li>Sushi, leite cru, embutidos e comida de rua</li></ul><div class="mt-8 p-5 rounded-xl bg-white border border-zinc-200"><h4 class="font-semibold text-amber-500 mb-3">⚠ Cuidados importantes</h4><p class="text-zinc-600 text-sm leading-relaxed">Higienização rigorosa dos alimentos e refeições fracionadas.</p></div></div></div></div>
+  </section>
+
+  <section id="ependimoma" class="py-24 bg-zinc-50 text-zinc-900">
+    <div class="max-w-6xl mx-auto px-6"><div class="grid md:grid-cols-2 gap-12 items-start"><div><div class="mb-6 text-5xl">🧠</div><h2 class="text-5xl font-bold mt-6 mb-4">Câncer no Sistema Nervoso</h2><p class="text-cyan-600 text-xl font-medium mb-10">Ependimoma</p><div class="space-y-8"><div class="flex items-start gap-4"><div class="w-8 h-8 bg-white rounded-lg flex items-center justify-center flex-shrink-0 mt-1">🔹</div><div><h4 class="font-semibold text-zinc-900 mb-1">O que é</h4><p class="text-zinc-600 leading-relaxed">Surge nas células que revestem os ventrículos do cérebro ou a medula espinhal.</p></div></div><div class="flex items-start gap-4"><div class="w-8 h-8 bg-white rounded-lg flex items-center justify-center flex-shrink-0 mt-1">⚠</div><div><h4 class="font-semibold text-zinc-900 mb-1">Sintomas</h4><p class="text-zinc-600 leading-relaxed">Aumento da pressão intracraniana, fraqueza e problemas motores.</p></div></div><div class="flex items-start gap-4"><div class="w-8 h-8 bg-white rounded-lg flex items-center justify-center flex-shrink-0 mt-1">💊</div><div><h4 class="font-semibold text-zinc-900 mb-1">Tratamento</h4><p class="text-zinc-600 leading-relaxed">Pode envolver cirurgia, radioterapia e quimioterapia, conforme avaliação médica.</p></div></div></div></div><div class="bg-white rounded-3xl p-8 border border-zinc-200"><h3 class="text-2xl font-bold mb-6">🥗 Alimentação Durante o Tratamento</h3><p class="text-zinc-700 leading-relaxed mb-8">A alimentação ajuda a fortalecer o organismo durante o tratamento.</p><h4 class="text-green-600 font-semibold mb-4">✅ Recomendado</h4><ul class="space-y-3 text-zinc-700"><li>Frango, peixe, carne bem cozida, ovos bem cozidos e feijão</li><li>Arroz, macarrão, batata, mandioca e pães</li><li>Legumes e verduras cozidos</li><li>Frutas sempre bem higienizadas</li><li>Leite pasteurizado, iogurte e bastante água</li></ul><h4 class="text-red-500 font-semibold mt-8 mb-4">🚫 Evitar</h4><ul class="space-y-3 text-zinc-700"><li>Alimentos crus mal higienizados</li><li>Carnes cruas ou mal passadas</li><li>Sushi, leite cru, embutidos e comida de rua</li></ul><div class="mt-8 p-5 rounded-xl bg-zinc-50 border border-zinc-200"><h4 class="font-semibold text-amber-500 mb-3">⚠ Cuidados importantes</h4><p class="text-zinc-600 text-sm leading-relaxed">Higienização rigorosa dos alimentos e refeições fracionadas.</p></div></div></div></div>
+  </section>
+
+<section id="neuroblastoma" class="py-24 bg-white text-zinc-900">
+    <div class="max-w-6xl mx-auto px-6"><div class="grid md:grid-cols-2 gap-12 items-start"><div><h2 class="text-5xl font-bold mt-6 mb-4">Sistema Nervoso Periférico</h2><p class="text-cyan-400 text-xl font-medium mb-10">Neuroblastoma</p><div class="space-y-8"><div class="flex items-start gap-4"><div class="w-8 h-8 bg-zinc-50 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">🔍</div><div><h4 class="font-semibold text-zinc-900 mb-1">O que é</h4><p class="text-zinc-600 leading-relaxed">Tumor maligno que se origina nas células nervosas imaturas, os neuroblastos. Afeta o sistema nervoso periférico e é mais comum em bebês e crianças pequenas. Geralmente surge nas glândulas suprarrenais, mas pode aparecer no abdômen, tórax ou pescoço.</p></div></div><div class="flex items-start gap-4"><div class="w-8 h-8 bg-zinc-50 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">⚠</div><div><h4 class="font-semibold text-zinc-900 mb-1">Sinais e sintomas</h4><p class="text-zinc-600 leading-relaxed">Inchaço ou massa abdominal, dor abdominal, perda de peso, febre, cansaço, olhos com aspecto escuro e dificuldade para andar em casos avançados.</p></div></div><div class="flex items-start gap-4"><div class="w-8 h-8 bg-zinc-50 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">🧬</div><div><h4 class="font-semibold text-zinc-900 mb-1">Causas</h4><p class="text-zinc-600 leading-relaxed">Alterações genéticas nas células nervosas. Na maioria dos casos, não há causa definida.</p></div></div><div class="flex items-start gap-4"><div class="w-8 h-8 bg-zinc-50 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">🩺</div><div><h4 class="font-semibold text-zinc-900 mb-1">Diagnóstico</h4><p class="text-zinc-600 leading-relaxed">Exame físico, ultrassom, tomografia ou ressonância, exames de sangue e urina e biópsia para confirmação.</p></div></div><div class="flex items-start gap-4"><div class="w-8 h-8 bg-zinc-50 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">💊</div><div><h4 class="font-semibold text-zinc-900 mb-1">Tratamento</h4><p class="text-zinc-600 leading-relaxed">Quimioterapia, cirurgia, radioterapia e imunoterapia em alguns casos, dependendo do estágio.</p></div></div></div></div><div class="bg-zinc-50 rounded-3xl p-8 border border-zinc-200"><h3 class="text-2xl font-bold mb-6">🥗 Alimentação Durante o Tratamento</h3><ul class="space-y-3 text-zinc-700"><li>🍗 Proteínas: frango, peixe, carne bem cozida e ovos</li><li>🍚 Energéticos: arroz, macarrão e batata</li><li>🥦 Legumes cozidos: cenoura, abóbora e chuchu</li><li>🍎 Frutas bem higienizadas: banana, maçã e mamão</li><li>🥛 Leite pasteurizado</li><li>💧 Bastante água</li></ul><h4 class="font-semibold text-red-400 mt-8 mb-4">🚫 Evitar</h4><ul class="space-y-3 text-zinc-700"><li>Alimentos crus mal higienizados</li><li>Carnes cruas ou mal passadas</li><li>Leite não pasteurizado</li><li>Embutidos</li><li>Comida de procedência duvidosa</li></ul><div class="mt-8 p-5 rounded-xl bg-white border border-zinc-200"><h4 class="font-semibold text-amber-400 mb-3">⚠ Cuidados importantes</h4><p class="text-zinc-600 text-sm leading-relaxed">Higienização rigorosa dos alimentos, fracionar refeições e atenção à perda de peso.</p></div></div></div></div>
+  </section>
+
+  <section id="celulagerminativa" class="py-24 bg-white text-zinc-900">
+    <div class="max-w-6xl mx-auto px-6"><div class="grid md:grid-cols-2 gap-12 items-start"><div><h2 class="text-5xl font-bold mt-6 mb-4">Tumores de Células Germinativas</h2><p class="text-[#9ACDD1] text-xl font-medium mb-10">Células reprodutivas</p><div class="space-y-8"><div class="flex items-start gap-4"><div class="w-8 h-8 bg-zinc-50 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">🔍</div><div><h4 class="font-semibold text-zinc-900 mb-1">O que são</h4><p class="text-zinc-600 leading-relaxed">Tumores que se originam das células germinativas, responsáveis por formar óvulos nas meninas e espermatozoides nos meninos. Podem surgir em ovários, testículos e também fora dessas regiões, como tórax, abdômen e cérebro.</p></div></div><div class="flex items-start gap-4"><div class="w-8 h-8 bg-zinc-50 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">🔹</div><div><h4 class="font-semibold text-zinc-900 mb-1">Tipos principais</h4><p class="text-zinc-600 leading-relaxed">Teratoma, seminoma, tumor do saco vitelino e coriocarcinoma.</p></div></div><div class="flex items-start gap-4"><div class="w-8 h-8 bg-zinc-50 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">⚠</div><div><h4 class="font-semibold text-zinc-900 mb-1">Sinais e sintomas</h4><p class="text-zinc-600 leading-relaxed">Dependem da localização. Em geral, massa, dor e inchaço. No cérebro, podem causar dor de cabeça, vômitos e alterações neurológicas. Também podem ocorrer alterações hormonais e puberdade precoce em alguns casos.</p></div></div><div class="flex items-start gap-4"><div class="w-8 h-8 bg-zinc-50 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">🧬</div><div><h4 class="font-semibold text-zinc-900 mb-1">Causas</h4><p class="text-zinc-600 leading-relaxed">Alterações genéticas e problemas no desenvolvimento das células germinativas.</p></div></div><div class="flex items-start gap-4"><div class="w-8 h-8 bg-zinc-50 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">🩺</div><div><h4 class="font-semibold text-zinc-900 mb-1">Diagnóstico</h4><p class="text-zinc-600 leading-relaxed">Exame físico, ultrassonografia, tomografia, ressonância e exames de sangue com marcadores tumorais.</p></div></div><div class="flex items-start gap-4"><div class="w-8 h-8 bg-zinc-50 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">💊</div><div><h4 class="font-semibold text-zinc-900 mb-1">Tratamento</h4><p class="text-zinc-600 leading-relaxed">Cirurgia para retirada do tumor, quimioterapia e radioterapia dependendo do tipo.</p></div></div></div></div><div class="bg-zinc-50 rounded-3xl p-8 border border-cyan-500/20"><h3 class="text-2xl font-semibold mb-6">🥗 Alimentação Durante o Tratamento</h3><ul class="space-y-3 text-zinc-700"><li>🍗 Proteínas: frango, peixe e ovos bem cozidos</li><li>🍚 Energéticos: arroz, macarrão e batata</li><li>🥦 Legumes cozidos: cenoura, abóbora e chuchu</li><li>🍎 Frutas bem higienizadas: banana, maçã e mamão</li><li>🥛 Leite pasteurizado</li><li>💧 Bastante água</li></ul><h4 class="font-semibold text-red-400 mt-8 mb-4">🚫 Evitar</h4><ul class="space-y-3 text-zinc-700"><li>Alimentos crus mal higienizados</li><li>Carnes cruas ou mal passadas</li><li>Leite não pasteurizado</li><li>Embutidos</li><li>Comida de rua</li></ul><div class="mt-8 p-5 rounded-xl bg-white border border-zinc-200"><h4 class="font-semibold text-amber-400 mb-3">💡 Resumo rápido</h4><p class="text-zinc-600 text-sm leading-relaxed">Tumores originados das células reprodutivas. Podem surgir em ovários, testículos ou outras regiões. Tratamento: cirurgia + quimioterapia, podendo incluir radioterapia.</p></div></div></div></div>
+  </section>
+
+  <!-- Informações complementares extraídas do arquivo codigo Gabriel H.html -->
+  <!-- Footer -->
+  <footer class="bg-white py-12 border-t border-zinc-200 text-zinc-600">
+    <div class="max-w-6xl mx-auto px-6 text-center text-zinc-500">
+      <p>Site informativo sobre câncer infantil.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Smooth scrolling adaptado para o novo menu
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        if (this.getAttribute('href') === '#home') return;
+        
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        
+        if (target) {
+          const navbarHeight = 80;
+          const elementPosition = target.getBoundingClientRect().top;
+          const offsetPosition = elementPosition + window.scrollY - navbarHeight;
+
+          window.scrollTo({
+            top: offsetPosition,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+
+    // Mobile menu toggle
+    function toggleMobileMenu(forceClose = false) {
+      const mobileMenu = document.getElementById('mobileMenu');
+      const menuButton = document.getElementById('mobileMenuButton');
+      const menuIcon = document.getElementById('mobileMenuIcon');
+
+      if (!mobileMenu || !menuButton || !menuIcon) return;
+
+      const shouldOpen = forceClose ? false : mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden', !shouldOpen);
+      menuButton.setAttribute('aria-expanded', String(shouldOpen));
+      menuButton.setAttribute('aria-label', shouldOpen ? 'Fechar menu' : 'Abrir menu');
+      menuIcon.className = shouldOpen ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
+    }
+
+    // Fecha o menu mobile ao clicar fora
+    document.addEventListener('click', (e) => {
+      const mobileMenu = document.getElementById('mobileMenu');
+      const menuButton = document.getElementById('mobileMenuButton');
+      
+      if (mobileMenu && menuButton && !mobileMenu.contains(e.target) && !menuButton.contains(e.target)) {
+        toggleMobileMenu(true);
+      }
+    });
+
+    // Fecha o menu mobile ao apertar ESC
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        toggleMobileMenu(true);
+      }
+    });
+
+    // Garante que o menu mobile feche ao voltar para desktop
+    window.addEventListener('resize', () => {
+      if (window.innerWidth >= 768) {
+        toggleMobileMenu(true);
+      }
+    });
+  </script>
+</body>
+</html>
